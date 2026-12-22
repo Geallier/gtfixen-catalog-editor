@@ -422,8 +422,8 @@
 
     /* Page 1: Cover */
     .cat-cover {
-      background: var(--cat-dark);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--cat-text);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -442,7 +442,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #CBD5E1;
+      color: var(--cat-muted);
       border-bottom: 2px solid var(--cat-primary);
       padding-bottom: 4px;
     }
@@ -451,14 +451,14 @@
       font-size: 29pt;
       font-weight: 800;
       line-height: 1.15;
-      color: #FFFFFF;
+      color: #111827;
       margin: 0 0 10px 0;
       white-space: pre-line;
     }
     .cat-cover-subtitle {
       font-size: 11.5pt;
       line-height: 1.5;
-      color: #D5DCE4;
+      color: #475569;
       max-width: 162mm;
       margin: 0;
     }
@@ -468,7 +468,7 @@
       height: 98mm;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid #334155;
+      border: 1px solid #E4E7ED;
       display: block;
     }
     .cat-cover-metrics {
@@ -478,27 +478,28 @@
       padding: 4mm 16mm 4mm 16mm;
     }
     .cat-cover-metric {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F5F6F8;
+      border: 1px solid #E9EDF2;
       border-top: 3px solid var(--cat-primary);
       padding: 10px 12px;
       border-radius: 0 0 4px 4px;
     }
-    .cat-cover-metric-val { font-size: 13.5pt; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
-    .cat-cover-metric-lbl { font-size: 9pt; color: #CBD5E1; margin-top: 3px; }
+    .cat-cover-metric-val { font-size: 13.5pt; font-weight: 800; color: #111827; line-height: 1.2; }
+    .cat-cover-metric-lbl { font-size: 9pt; color: #52606D; margin-top: 3px; }
     .cat-cover-footer {
       margin-top: auto;
-      background: #12171C;
-      border-top: 1px solid #2D3748;
+      background: #F5F7FA;
+      border-top: 1px solid #E4E7ED;
       padding: 10mm 16mm 11mm 16mm;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
       gap: 16px;
       align-items: center;
     }
-    .cat-cover-company { font-size: 10.5pt; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
-    .cat-cover-addr { font-size: 9.5pt; color: #CBD5E1; line-height: 1.45; white-space: pre-line; }
-    .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #F1F5F9; }
-    .cat-cover-contact a { color: #F8B4B6; text-decoration: none; }
+    .cat-cover-company { font-size: 10.5pt; font-weight: 700; color: #111827; margin-bottom: 3px; }
+    .cat-cover-addr { font-size: 9.5pt; color: #52606D; line-height: 1.45; white-space: pre-line; }
+    .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #374151; }
+    .cat-cover-contact a { color: var(--cat-primary); text-decoration: none; }
 
     /* Inner Pages (2-4) */
     .cat-inner {
