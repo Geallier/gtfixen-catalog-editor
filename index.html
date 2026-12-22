@@ -212,6 +212,9 @@
       padding: 0 8px;
       font-size: 12px;
     }
+    .el-button[disabled] { opacity: 0.45; cursor: not-allowed; }
+    .el-button[disabled]:hover { color: var(--el-text-regular); border-color: var(--el-border-color); background: #FFFFFF; }
+    .el-button--primary[disabled]:hover { color: #FFFFFF; border-color: var(--el-color-primary); background: var(--el-color-primary); }
     .el-button--icon {
       width: 26px;
       height: 26px;
@@ -1291,6 +1294,7 @@
       const wa = waDigits(c.whatsapp);
       const webLabel = c.website.replace(/^https?:\/\//, '');
       const footerLeft = esc(c.company);
+      const kpiCols = Math.min(4, Math.max(1, (a.kpis || []).length));
       const emailItems = emailList(c.email);
       const contactRows = [];
       if (emailItems.length) {
@@ -1346,8 +1350,8 @@
           <div class="cat-h2" data-jump="about:heading" title="点击定位：页面标题">${esc(a.heading)}</div>
           <p class="cat-p" data-jump="about:p1" title="点击定位：段落一">${esc(a.p1)}</p>
           <p class="cat-p" data-jump="about:p2" title="点击定位：段落二">${esc(a.p2)}</p>
-          <div class="cat-kpi-row">
-            ${a.kpis.map((k, i) => `
+          <div class="cat-kpi-row" style="grid-template-columns: repeat(${kpiCols}, 1fr);">
+            ${a.kpis.slice(0, kpiCols).map((k, i) => `
               <div class="cat-kpi-box" data-jump="about:kpi-${i}" title="点击定位：核心 KPI ${i + 1}">
                 <div class="cat-kpi-num">${esc(k.num)}</div>
                 <div class="cat-kpi-lbl">${esc(k.lbl)}</div>
@@ -1628,12 +1632,16 @@
         </div>
 
         <div class="el-card">
-          <div class="el-card__header"><span>4 个核心 KPI</span></div>
+          <div class="el-card__header">
+            <span>核心 KPI（${a.kpis.length}/4，最多 4 个）</span>
+            <button class="el-button el-button--primary el-button--small" id="btnAddKpi"${a.kpis.length >= 4 ? ' disabled' : ''}>+ 新增 KPI</button>
+          </div>
           <div class="el-card__body">
             ${a.kpis.map((k, i) => `
-              <div class="form-row-2" data-jump-target="kpi-${i}" style="margin-bottom:8px;">
-                <input class="el-input" data-kpi="${i}:num" value="${esc(k.num)}">
-                <input class="el-input" data-kpi="${i}:lbl" value="${esc(k.lbl)}">
+              <div class="form-row-inline" data-jump-target="kpi-${i}" style="margin-bottom:8px;">
+                <input class="el-input" style="flex:1;" placeholder="数值（如 ~350 t）" data-kpi="${i}:num" value="${esc(k.num)}">
+                <input class="el-input" style="flex:2;" placeholder="说明（如 Monthly Output*）" data-kpi="${i}:lbl" value="${esc(k.lbl)}">
+                <button class="el-button el-button--small el-button--danger-plain" data-del-kpi="${i}"${a.kpis.length <= 1 ? ' disabled' : ''}>删</button>
               </div>
             `).join('')}
           </div>
@@ -1696,6 +1704,20 @@
           const [idx, key] = el.dataset.kpi.split(':');
           state.about.kpis[+idx][key] = el.value;
           persistState(); renderPreview();
+        });
+      });
+      document.getElementById('btnAddKpi').addEventListener('click', () => {
+        if (state.about.kpis.length >= 4) { showMsg('核心 KPI 最多 4 个', 'error'); return; }
+        state.about.kpis.push({ num: '0', lbl: 'New KPI' });
+        persistState(); renderPreview(); renderEditor();
+        showMsg('已新增 KPI 项');
+      });
+      panel.querySelectorAll('[data-del-kpi]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.about.kpis.length <= 1) { showMsg('至少保留 1 个 KPI', 'error'); return; }
+          state.about.kpis.splice(+btn.dataset.delKpi, 1);
+          persistState(); renderPreview(); renderEditor();
+          showMsg('已删除 KPI 项', 'info');
         });
       });
       panel.querySelectorAll('[data-del-finish]').forEach(btn => {
