@@ -1266,6 +1266,13 @@
       return String(num || '').replace(/\D/g, '');
     }
 
+    function emailList(raw) {
+      return String(raw == null ? '' : raw)
+        .split(/[\n\r,;，；、]+/)
+        .map(item => item.trim())
+        .filter(Boolean);
+    }
+
     function readImageFile(file, callback) {
       if (!file) return;
       const reader = new FileReader();
@@ -1283,7 +1290,10 @@
       const s = state.specs;
       const wa = waDigits(c.whatsapp);
       const webLabel = c.website.replace(/^https?:\/\//, '');
-      const footerLeft = `${esc(c.company)} · ${esc(c.email)} · WhatsApp: ${esc(c.whatsapp)}`;
+      const footerLeft = esc(c.company);
+      const contactLines = emailList(c.email).map(m => `Email: <a href="mailto:${esc(m)}">${esc(m)}</a>`);
+      contactLines.push(`WhatsApp: <a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a>`);
+      if (c.website) contactLines.push(`Web: <a href="${esc(c.website)}">${esc(c.website)}</a>`);
 
       const p1Cls = viewPage === 'all' || viewPage === '1' ? '' : 'hidden-page';
       const p2Cls = viewPage === 'all' || viewPage === '2' ? '' : 'hidden-page';
@@ -1318,10 +1328,8 @@
               <div class="cat-cover-company" data-jump="cover:company" title="点击定位：公司英文名">${esc(c.company)}</div>
               <div class="cat-cover-addr" data-jump="cover:address" title="点击定位：工厂英文地址">${esc(c.address)}</div>
             </div>
-            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式">
-              Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>
-              WhatsApp: <a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a><br>
-              Web: <a href="${esc(c.website)}">${esc(c.website)}</a>
+            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式（每个邮箱一行）">
+              ${contactLines.join('<br>')}
             </div>
           </div>
         </div>
@@ -1367,7 +1375,7 @@
             </div>
           </div>
           <p class="cat-small-note" data-jump="about:footnote" title="点击定位：产能口径脚注">${esc(a.footnote)}</p>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 2 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 2 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1388,7 +1396,7 @@
             `).join('')}
           </div>
           <p class="cat-grid-footnote" data-jump="products:footnote" title="点击定位：底部补充说明">${esc(p.footnote)}</p>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 3 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 3 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1426,7 +1434,7 @@
             <h3 data-jump="specs:ctaTitle" title="点击定位：CTA 标题">${esc(s.ctaTitle)}</h3>
             <p data-jump="specs:ctaBody" title="点击定位：CTA 正文">${esc(s.ctaBody)}</p>
             <div class="cat-cta-grid" data-jump="cover:email" title="点击定位：联系方式（同步全册）">
-              <div><div class="cat-cta-lbl">Email</div><div class="cat-cta-val"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
+              <div><div class="cat-cta-lbl">Email</div><div class="cat-cta-val">${emailList(c.email).map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>')}</div></div>
               <div><div class="cat-cta-lbl">WhatsApp</div><div class="cat-cta-val"><a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a></div></div>
               <div><div class="cat-cta-lbl">Website</div><div class="cat-cta-val"><a href="${esc(c.website)}">${esc(webLabel)}</a></div></div>
             </div>
@@ -1436,7 +1444,7 @@
             ${esc(c.address).replace(/\n/g, ', ')}<br>
             <em data-jump="specs:summaryLine" title="点击定位：底部工厂资质摘要条">${esc(s.summaryLine)}</em>
           </div>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 4 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 4 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1546,19 +1554,19 @@
               <label class="el-form-item__label">工厂英文地址</label>
               <textarea class="el-textarea" data-jump-target="address" data-bind="cover.address">${esc(c.address)}</textarea>
             </div>
+            <div class="el-form-item">
+              <label class="el-form-item__label">企业邮箱（每行一个，可填多个）</label>
+              <textarea class="el-textarea" rows="3" data-jump-target="email" data-bind="cover.email" placeholder="sales@gtfixen.com&#10;info@gtfixen.com">${esc(c.email)}</textarea>
+            </div>
             <div class="form-row-2">
-              <div class="el-form-item">
-                <label class="el-form-item__label">企业邮箱</label>
-                <input class="el-input" data-jump-target="email" data-bind="cover.email" value="${esc(c.email)}">
-              </div>
               <div class="el-form-item">
                 <label class="el-form-item__label">WhatsApp</label>
                 <input class="el-input" data-jump-target="whatsapp" data-bind="cover.whatsapp" value="${esc(c.whatsapp)}">
               </div>
-            </div>
-            <div class="el-form-item">
-              <label class="el-form-item__label">官网 URL</label>
-              <input class="el-input" data-jump-target="website" data-bind="cover.website" value="${esc(c.website)}">
+              <div class="el-form-item">
+                <label class="el-form-item__label">官网 URL</label>
+                <input class="el-input" data-jump-target="website" data-bind="cover.website" value="${esc(c.website)}">
+              </div>
             </div>
           </div>
         </div>
