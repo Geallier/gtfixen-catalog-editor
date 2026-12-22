@@ -500,6 +500,8 @@
     .cat-cover-addr { font-size: 9.5pt; color: #52606D; line-height: 1.45; white-space: pre-line; }
     .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #374151; }
     .cat-cover-contact a { color: var(--cat-primary); text-decoration: none; }
+    .cat-cover-contact .contact-row { display: flex; justify-content: flex-end; align-items: flex-start; gap: 5px; }
+    .cat-cover-contact .contact-val { text-align: left; }
 
     /* Inner Pages (2-4) */
     .cat-inner {
@@ -1291,9 +1293,13 @@
       const wa = waDigits(c.whatsapp);
       const webLabel = c.website.replace(/^https?:\/\//, '');
       const footerLeft = esc(c.company);
-      const contactLines = emailList(c.email).map(m => `Email: <a href="mailto:${esc(m)}">${esc(m)}</a>`);
-      contactLines.push(`WhatsApp: <a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a>`);
-      if (c.website) contactLines.push(`Web: <a href="${esc(c.website)}">${esc(c.website)}</a>`);
+      const emailItems = emailList(c.email);
+      const contactRows = [];
+      if (emailItems.length) {
+        contactRows.push({ lbl: 'Email:', val: emailItems.map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>') });
+      }
+      contactRows.push({ lbl: 'WhatsApp:', val: `<a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a>` });
+      if (c.website) contactRows.push({ lbl: 'Web:', val: `<a href="${esc(c.website)}">${esc(c.website)}</a>` });
 
       const p1Cls = viewPage === 'all' || viewPage === '1' ? '' : 'hidden-page';
       const p2Cls = viewPage === 'all' || viewPage === '2' ? '' : 'hidden-page';
@@ -1328,8 +1334,8 @@
               <div class="cat-cover-company" data-jump="cover:company" title="点击定位：公司英文名">${esc(c.company)}</div>
               <div class="cat-cover-addr" data-jump="cover:address" title="点击定位：工厂英文地址">${esc(c.address)}</div>
             </div>
-            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式（每个邮箱一行）">
-              ${contactLines.join('<br>')}
+            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式（多个邮箱共用一个 Email 标签）">
+              ${contactRows.map(r => `<div class="contact-row"><span>${r.lbl}</span><span class="contact-val">${r.val}</span></div>`).join('')}
             </div>
           </div>
         </div>
