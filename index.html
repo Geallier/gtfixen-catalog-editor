@@ -500,8 +500,6 @@
     .cat-cover-addr { font-size: 9.5pt; color: #52606D; line-height: 1.45; white-space: pre-line; }
     .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #374151; }
     .cat-cover-contact a { color: var(--cat-primary); text-decoration: none; }
-    .cat-cover-contact .contact-row { display: flex; justify-content: flex-end; align-items: flex-start; gap: 5px; }
-    .cat-cover-contact .contact-val { text-align: left; }
 
     /* Inner Pages (2-4) */
     .cat-inner {
@@ -1335,7 +1333,7 @@
               <div class="cat-cover-addr" data-jump="cover:address" title="点击定位：工厂英文地址">${esc(c.address)}</div>
             </div>
             <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式（多个邮箱共用一个 Email 标签）">
-              ${contactRows.map(r => `<div class="contact-row"><span>${r.lbl}</span><span class="contact-val">${r.val}</span></div>`).join('')}
+              ${contactRows.map(r => `<div>${r.lbl} ${r.val}</div>`).join('')}
             </div>
           </div>
         </div>
