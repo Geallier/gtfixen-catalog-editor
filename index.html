@@ -629,6 +629,168 @@
     .cat-prod-spec { font-size: 9pt; color: var(--cat-muted); line-height: 1.3; margin: 0; white-space: pre-line; }
     .cat-grid-footnote { font-size: 9pt; color: var(--cat-muted); margin-top: 7px; line-height: 1.35; }
 
+    /* Page 4 Packaging, Kitting & Compliance 2x2 Grid */
+    .cat-pack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px 0;
+    }
+    .cat-pack-card {
+      border: 1px solid var(--cat-border);
+      border-top: 3px solid var(--cat-dark);
+      border-radius: 6px;
+      padding: 10px 11px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-pack-card.is-highlight {
+      border-top-color: var(--cat-primary);
+      background: #FDF7F7;
+    }
+    .cat-pack-img-slot {
+      height: 33mm;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 5px;
+      background: var(--cat-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+      color: #64748B;
+      text-align: center;
+      padding: 6px;
+    }
+    .cat-pack-img-slot.has-img {
+      border-style: solid;
+      border-color: var(--cat-border);
+      background: #FFFFFF;
+      padding: 2px;
+    }
+    .cat-pack-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+    .cat-pack-placeholder-icon {
+      width: 24px;
+      height: 24px;
+      stroke: #94A3B8;
+      fill: none;
+      stroke-width: 1.6;
+    }
+    .cat-pack-placeholder-lbl {
+      font-size: 7.8pt;
+      line-height: 1.25;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .cat-pack-compliance-box {
+      height: 33mm;
+      border: 1px solid #F1C9CB;
+      border-radius: 5px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 11px;
+    }
+    .cat-comp-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #FDF2F2;
+      border-left: 3px solid var(--cat-primary);
+      border-radius: 0 4px 4px 0;
+      padding: 6px 9px;
+    }
+    .cat-comp-pill-lbl {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cat-muted);
+      font-weight: 700;
+    }
+    .cat-comp-pill-val {
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--cat-primary);
+    }
+    .cat-pack-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cat-pack-title {
+      font-size: 10.2pt;
+      font-weight: 800;
+      color: var(--cat-dark);
+      line-height: 1.25;
+    }
+    .cat-pack-card.is-highlight .cat-pack-title {
+      color: var(--cat-primary);
+    }
+    .cat-pack-badge {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: var(--cat-surface);
+      color: var(--cat-dark);
+      border: 1px solid var(--cat-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cat-pack-card.is-highlight .cat-pack-badge {
+      background: var(--cat-primary);
+      color: #FFFFFF;
+      border-color: var(--cat-primary);
+    }
+    .cat-pack-desc {
+      font-size: 8.6pt;
+      color: var(--cat-text);
+      line-height: 1.42;
+      margin: 0;
+    }
+    .cat-rfq-box {
+      background: var(--cat-surface);
+      border: 1px solid var(--cat-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0 10px 0;
+    }
+    .cat-rfq-box .cat-h3 {
+      margin: 0 0 6px 0;
+      font-size: 10.5pt;
+      color: var(--cat-dark);
+      font-weight: 800;
+      border-bottom: 1px solid var(--cat-border);
+      padding-bottom: 4px;
+    }
+    .cat-rfq-box .cat-ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .cat-rfq-box .cat-ul li {
+      font-size: 8.9pt;
+      line-height: 1.42;
+      margin-bottom: 3px;
+      color: var(--cat-text);
+    }
+    .cat-rfq-box .cat-ul li:last-child {
+      margin-bottom: 0;
+    }
+
     /* Page 4 Specs Table & CTA */
     .cat-table { width: 100%; border-collapse: collapse; margin: 8px 0 10px 0; }
     .cat-table th, .cat-table td {
@@ -1060,7 +1222,7 @@
           <button class="el-tabs__item is-active" data-tab="cover">1. 封面</button>
           <button class="el-tabs__item" data-tab="about">2. 工厂实力</button>
           <button class="el-tabs__item" data-tab="products">3. 产品矩阵</button>
-          <button class="el-tabs__item" data-tab="specs">4. 参数与CTA</button>
+          <button class="el-tabs__item" data-tab="specs">4. 包装与CTA</button>
         </div>
         <div class="el-tabs__content" id="editorPanel"></div>
       </aside>
@@ -1188,24 +1350,56 @@
           ]
         },
         specs: {
-          eyebrow: 'Quick Reference & Inquiry',
-          heading: 'Key Technical Specifications',
-          subtitle: 'Standard technical reference for our top high-volume RTA furniture fasteners, consolidated from the GTfixen product master specification.',
-          rows: [
-            { code: 'GTF-F001',      name: 'Confirmat Screw',    size: 'Ø5.0×40/50, Ø6.3×50, Ø7.0×40–70', fit: 'Pre-drill Ø3.5 / 4.5 / 5.0 mm · Hex / PZ', pack: '1,500–5,000' },
-            { code: 'GTF-F002',      name: 'Chipboard Screw',    size: '3.0×13–30, 3.5×13–60, 4.0×16–40', fit: 'Head D1: 6 / 7 / 8 mm · PZ / PH',          pack: '20,000–30,000' },
-            { code: 'GTF-F003/F004', name: 'Euro Screw',         size: '6.3×11, 6.3×13, 6.3×16',          fit: 'Head D1: 8 / 9 mm · PZ / PH',              pack: '8,000–10,000' },
-            { code: 'GTF-E001',      name: 'Eccentric Cam Lock', size: '15.0×11.3 / 11.5 / 13.0',         fit: 'Board thickness 16–18 mm · Steel',         pack: '3,000' },
-            { code: 'GTF-E002/E003', name: 'Cam Lock Bolt',      size: '6.3×44 (34 mm fitting)',           fit: 'PH drive · w/ or w/o plastic sleeve',      pack: '3,000' },
-            { code: 'GTF-F012',      name: 'Cross Dowel Nut',    size: '6.0×10.2–20, 8.0×15',             fit: 'OD 10 / 12 mm · Slotted',                  pack: '3,000–5,000' },
-            { code: 'GTF-F014',      name: 'T-Nut with Prongs',  size: '4.0×8×15 to 10.0×13×25',          fit: 'Flange D1: 15–25 mm',                      pack: '2,000–8,000' },
-            { code: 'GTF-S001',      name: 'Shelf Support Pin',  size: '3.0×16, 4.0×16, 5.0×16',          fit: '5 mm / 3 mm / 4 mm system holes',          pack: '5,000–10,000' }
+          eyebrow: 'PACKAGING, KITTING & COMPLIANCE',
+          heading: 'Custom Hardware Kitting & EU Export Readiness',
+          subtitle: 'Beyond bulk standard fasteners, GTfixen supports flat-pack furniture factories and distributors with BOM-based hardware kitting, palletized export packing, and EU customs compliance readiness.',
+          cards: [
+            {
+              id: 'pk1',
+              badge: 'BOM Kitting',
+              title: 'Custom PE Small-Bag Kitting',
+              desc: 'Quantified kitting by furniture BOM — combining screws, 3-in-1 eccentric cams, connecting bolts, shelf support pins, and Allen keys into ready-to-pack sets. Supports custom printed labels/SKU numbers or clear neutral polybags.',
+              placeholder: 'Image Placeholder: Custom PE Small-Bag / BOM Kit',
+              img: '',
+              highlight: false
+            },
+            {
+              id: 'pk2',
+              badge: 'Bulk & Retail',
+              title: 'Bulk Carton & Inner-Box Packing',
+              desc: 'Flexible packing built for factory production-line feeding or distributor secondary resale. Supports neutral export cartons or customer-branded inner boxes tailored to your warehouse and SKU workflow.',
+              placeholder: 'Image Placeholder: Export Cartons & Inner Boxes',
+              img: '',
+              highlight: false
+            },
+            {
+              id: 'pk3',
+              badge: 'Sea Freight',
+              title: 'Euro-Pallet Export Delivery',
+              desc: 'Standard export stretch-wrap reinforcement and Euro-palletization engineered for European warehouse forklift unloading and safe container transit, shipped from Shanghai or Ningbo ports.',
+              placeholder: 'Image Placeholder: Euro-Pallet Wrapping & Loading',
+              img: '',
+              highlight: false
+            },
+            {
+              id: 'pk4',
+              badge: 'EU Ready',
+              title: 'EU Compliance Advantage',
+              desc: 'Prepared to streamline European customs clearance and documentation for importers and furniture brands.',
+              placeholder: 'Optional Compliance / Factory Photo',
+              img: '',
+              highlight: true,
+              complianceItems: [
+                { lbl: 'TARIC Additional Code', val: 'C778' },
+                { lbl: 'CBAM Readiness', val: 'In Progress' }
+              ]
+            }
           ],
           rfqTitle: 'How to Request a Fast Quotation',
           rfqItems: [
-            'Send your BOM or SKU list: Include diameter × length, drive type, surface finish, and estimated order quantity.',
+            'Send your BOM or SKU list: Include diameter × length, drive type, finish, packing format, and estimated quantity.',
             'Custom drawings welcome: Share PDF/CAD drawings for non-standard heads, thread profiles, or kitted hardware bags.',
-            'Sample evaluation: Samples can be arranged for quality, fit, and finish verification before bulk production.'
+            'Sample evaluation: Free samples can be arranged for quality, fit, and finish verification before bulk production.'
           ],
           ctaTitle: 'Request Free Samples or Send Your BOM',
           ctaBody: 'Reply directly to this email or contact our export team on WhatsApp for pricing, MOQ, lead time, and EU TARIC / CBAM status details tailored to your product list.',
@@ -1223,7 +1417,24 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.cover && parsed.products) {
+            if (!parsed.specs || !Array.isArray(parsed.specs.cards)) {
+              const def = createDefaultState().specs;
+              const prev = parsed.specs || {};
+              parsed.specs = {
+                ...def,
+                rfqTitle: prev.rfqTitle || def.rfqTitle,
+                rfqItems: Array.isArray(prev.rfqItems) && prev.rfqItems.length ? prev.rfqItems : def.rfqItems,
+                ctaTitle: prev.ctaTitle || def.ctaTitle,
+                ctaBody: prev.ctaBody || def.ctaBody,
+                summaryLine: prev.summaryLine || def.summaryLine
+              };
+            }
+            return parsed;
+          }
+        }
       } catch (e) {}
       return createDefaultState();
     }
@@ -1391,36 +1602,46 @@
         </div>
       </div>`;
 
+      const page4Cards = (s.cards || []).map((card, i) => {
+        const mediaHtml = card.img
+          ? `<div class="cat-pack-img-slot has-img"><img src="${card.img}" alt="${esc(card.title)}"></div>`
+          : (card.highlight && Array.isArray(card.complianceItems) && card.complianceItems.length)
+            ? `<div class="cat-pack-compliance-box">
+                ${card.complianceItems.map(ci => `
+                  <div class="cat-comp-pill">
+                    <span class="cat-comp-pill-lbl">${esc(ci.lbl)}</span>
+                    <span class="cat-comp-pill-val">${esc(ci.val)}</span>
+                  </div>
+                `).join('')}
+               </div>`
+            : `<div class="cat-pack-img-slot">
+                <svg class="cat-pack-placeholder-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <div class="cat-pack-placeholder-lbl">${esc(card.placeholder || 'Image Placeholder')}</div>
+               </div>`;
+        return `
+          <div class="cat-pack-card ${card.highlight ? 'is-highlight' : ''}" data-jump="specs:card-${i}" title="点击定位：${esc(card.title)}">
+            ${mediaHtml}
+            <div class="cat-pack-title-row">
+              <div class="cat-pack-title">${esc(card.title)}</div>
+              ${card.badge ? `<span class="cat-pack-badge">${esc(card.badge)}</span>` : ''}
+            </div>
+            <p class="cat-pack-desc">${esc(card.desc)}</p>
+          </div>`;
+      }).join('');
+
       const page4 = `
       <div class="a4-page ${p4Cls}" data-page-num="4">
         <div class="cat-inner">
-          <div class="cat-eyebrow" data-jump="specs:card-table" title="点击定位：技术参数速查表">${esc(s.eyebrow)}</div>
-          <div class="cat-h2" data-jump="specs:card-table" title="点击定位：技术参数速查表">${esc(s.heading)}</div>
-          <p class="cat-p" data-jump="specs:card-table" title="点击定位：技术参数速查表">${esc(s.subtitle)}</p>
-          <table class="cat-table">
-            <thead>
-              <tr>
-                <th style="width:17%;">Code</th>
-                <th style="width:21%;">Product</th>
-                <th style="width:22%;">Size Range (mm)</th>
-                <th style="width:22%;">Key Fit / Drive</th>
-                <th style="width:18%;">Packing (pcs/CTN)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${s.rows.map((r, i) => `
-                <tr data-jump="specs:row-${i}" title="点击定位：参数行 ${esc(r.code || i + 1)}">
-                  <td><strong>${esc(r.code)}</strong></td>
-                  <td>${esc(r.name)}</td>
-                  <td>${esc(r.size)}</td>
-                  <td>${esc(r.fit)}</td>
-                  <td>${esc(r.pack)}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-          <div class="cat-h3">${esc(s.rfqTitle)}</div>
-          <ul class="cat-ul">${s.rfqItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <div class="cat-eyebrow" data-jump="specs:card-header" title="点击定位：第 4 页标题区">${esc(s.eyebrow)}</div>
+          <div class="cat-h2" data-jump="specs:heading" title="点击定位：第 4 页主标题">${esc(s.heading)}</div>
+          <p class="cat-p" data-jump="specs:subtitle" title="点击定位：第 4 页副标题">${esc(s.subtitle)}</p>
+          <div class="cat-pack-grid">
+            ${page4Cards}
+          </div>
+          <div class="cat-rfq-box" data-jump="specs:rfq" title="点击定位：快速询盘指引">
+            <div class="cat-h3">${esc(s.rfqTitle)}</div>
+            <ul class="cat-ul">${(s.rfqItems || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
           <div class="cat-cta-panel" data-jump="specs:cta" title="点击定位：CTA 询盘引导面板">
             <h3 data-jump="specs:ctaTitle" title="点击定位：CTA 标题">${esc(s.ctaTitle)}</h3>
             <p data-jump="specs:ctaBody" title="点击定位：CTA 正文">${esc(s.ctaBody)}</p>
@@ -1829,33 +2050,75 @@
     function renderSpecsEditor(panel) {
       const s = state.specs;
       panel.innerHTML = `
-        <div class="el-card" data-jump-target="card-table">
-          <div class="el-card__header">
-            <span>技术参数速查表（第 4 页）</span>
-            <button class="el-button el-button--primary el-button--small" id="btnAddRow">+ 新增行</button>
-          </div>
+        <div class="el-card" data-jump-target="card-header">
+          <div class="el-card__header"><span>第 4 页标题与简介</span></div>
           <div class="el-card__body">
-            ${s.rows.map((r, i) => `
-              <div data-jump-target="row-${i}" style="border:1px solid #ebeef5;border-radius:4px;padding:8px;margin-bottom:8px;background:#fafbfd;">
-                <div class="form-row-2" style="margin-bottom:5px;">
-                  <input class="el-input" placeholder="货号" data-row="${i}:code" value="${esc(r.code)}">
-                  <input class="el-input" placeholder="品名" data-row="${i}:name" value="${esc(r.name)}">
+            <div class="el-form-item">
+              <label class="el-form-item__label">顶部红色小标题</label>
+              <input class="el-input" data-bind="specs.eyebrow" value="${esc(s.eyebrow)}">
+            </div>
+            <div class="el-form-item">
+              <label class="el-form-item__label">主标题</label>
+              <input class="el-input" data-jump-target="heading" data-bind="specs.heading" value="${esc(s.heading)}">
+            </div>
+            <div class="el-form-item">
+              <label class="el-form-item__label">副标题简介</label>
+              <textarea class="el-textarea" data-jump-target="subtitle" data-bind="specs.subtitle">${esc(s.subtitle)}</textarea>
+            </div>
+          </div>
+        </div>
+
+        ${(s.cards || []).map((card, i) => `
+          <div class="el-card" data-jump-target="card-${i}">
+            <div class="el-card__header">
+              <span>${esc(card.badge || 'CARD')} · ${esc(card.title)}</span>
+            </div>
+            <div class="el-card__body">
+              <div class="img-uploader-row" style="margin-bottom:8px;">
+                ${card.img ? `<img src="${card.img}" class="img-thumb-prev" alt="${esc(card.title)}">` : `<span class="el-tag" style="margin:0;">当前：占位框</span>`}
+                <label class="el-button el-button--small" style="cursor:pointer;">${card.img ? '更换图片' : '上传图片'}
+                  <input type="file" accept="image/*" data-pack-img="${i}" style="display:none;">
+                </label>
+                ${card.img ? `<button class="el-button el-button--small el-button--danger-plain" data-clear-pack-img="${i}">恢复占位</button>` : ''}
+              </div>
+              <div class="form-row-2" style="margin-bottom:6px;">
+                <input class="el-input" placeholder="英文标题" data-pack="${i}:title" value="${esc(card.title)}">
+                <input class="el-input" placeholder="角标标签" data-pack="${i}:badge" value="${esc(card.badge || '')}">
+              </div>
+              <textarea class="el-textarea" placeholder="卡片说明文案" data-pack="${i}:desc">${esc(card.desc)}</textarea>
+              ${card.highlight && Array.isArray(card.complianceItems) ? `
+                <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #ebeef5;">
+                  <label class="el-form-item__label" style="margin-bottom:4px;display:block;">合规高亮项（未上传图片时展示）</label>
+                  ${card.complianceItems.map((ci, j) => `
+                    <div class="form-row-2" style="margin-bottom:5px;">
+                      <input class="el-input" placeholder="标签" data-comp="${i}:${j}:lbl" value="${esc(ci.lbl)}">
+                      <input class="el-input" placeholder="数值" data-comp="${i}:${j}:val" value="${esc(ci.val)}">
+                    </div>
+                  `).join('')}
                 </div>
-                <div class="form-row-2" style="margin-bottom:5px;">
-                  <input class="el-input" placeholder="尺寸范围" data-row="${i}:size" value="${esc(r.size)}">
-                  <input class="el-input" placeholder="装箱数" data-row="${i}:pack" value="${esc(r.pack)}">
-                </div>
-                <div class="form-row-inline">
-                  <input class="el-input" placeholder="配合/槽型" data-row="${i}:fit" value="${esc(r.fit)}">
-                  <button class="el-button el-button--small el-button--danger-plain" data-del-row="${i}">删</button>
-                </div>
+              ` : ''}
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="el-card" data-jump-target="rfq">
+          <div class="el-card__header"><span>快速询盘指引（How to Request）</span></div>
+          <div class="el-card__body">
+            <div class="el-form-item">
+              <label class="el-form-item__label">指引标题</label>
+              <input class="el-input" data-bind="specs.rfqTitle" value="${esc(s.rfqTitle)}">
+            </div>
+            ${(s.rfqItems || []).map((item, i) => `
+              <div class="el-form-item">
+                <label class="el-form-item__label">条目 ${i + 1}</label>
+                <textarea class="el-textarea" data-rfq-item="${i}">${esc(item)}</textarea>
               </div>
             `).join('')}
           </div>
         </div>
 
         <div class="el-card" data-jump-target="cta">
-          <div class="el-card__header"><span>CTA 询盘引导面板</span></div>
+          <div class="el-card__header"><span>CTA 询盘引导面板（底部）</span></div>
           <div class="el-card__body">
             <div class="el-form-item">
               <label class="el-form-item__label">CTA 标题</label>
@@ -1880,22 +2143,42 @@
           persistState(); renderPreview();
         });
       });
-      panel.querySelectorAll('[data-row]').forEach(el => {
+      panel.querySelectorAll('[data-pack]').forEach(el => {
         el.addEventListener('input', () => {
-          const [idx, key] = el.dataset.row.split(':');
-          state.specs.rows[+idx][key] = el.value;
+          const [idx, key] = el.dataset.pack.split(':');
+          state.specs.cards[+idx][key] = el.value;
           persistState(); renderPreview();
         });
       });
-      panel.querySelectorAll('[data-del-row]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.specs.rows.splice(+btn.dataset.delRow, 1);
-          persistState(); renderPreview(); renderEditor();
+      panel.querySelectorAll('[data-comp]').forEach(el => {
+        el.addEventListener('input', () => {
+          const [ci, cj, key] = el.dataset.comp.split(':');
+          state.specs.cards[+ci].complianceItems[+cj][key] = el.value;
+          persistState(); renderPreview();
         });
       });
-      document.getElementById('btnAddRow').addEventListener('click', () => {
-        state.specs.rows.push({ code: 'GTF-NEW', name: 'Product', size: 'Size mm', fit: 'Drive / Fit', pack: '1,000' });
-        persistState(); renderPreview(); renderEditor();
+      panel.querySelectorAll('[data-rfq-item]').forEach(el => {
+        el.addEventListener('input', () => {
+          state.specs.rfqItems[+el.dataset.rfqItem] = el.value;
+          persistState(); renderPreview();
+        });
+      });
+      panel.querySelectorAll('[data-pack-img]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const idx = +inp.dataset.packImg;
+          readImageFile(e.target.files[0], (dataUrl) => {
+            state.specs.cards[idx].img = dataUrl;
+            persistState(); renderPreview(); renderEditor();
+            showMsg('卡片图片已更新');
+          });
+        });
+      });
+      panel.querySelectorAll('[data-clear-pack-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.specs.cards[+btn.dataset.clearPackImg].img = '';
+          persistState(); renderPreview(); renderEditor();
+          showMsg('已恢复默认占位框', 'info');
+        });
       });
     }
 
@@ -2017,7 +2300,7 @@
       const panel = document.getElementById('editorPanel');
       let target = targetKey ? panel.querySelector(`[data-jump-target="${targetKey}"]`) : null;
       if (!target) {
-        const fallbackMap = { cover: 'card-brand', about: 'card-intro', products: 'card-header', specs: 'card-table' };
+        const fallbackMap = { cover: 'card-brand', about: 'card-intro', products: 'card-header', specs: 'card-header' };
         target = panel.querySelector(`[data-jump-target="${fallbackMap[tab]}"]`) || panel.querySelector('.el-card');
       }
       if (!target) return;
