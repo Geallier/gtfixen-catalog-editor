@@ -212,9 +212,6 @@
       padding: 0 8px;
       font-size: 12px;
     }
-    .el-button[disabled] { opacity: 0.45; cursor: not-allowed; }
-    .el-button[disabled]:hover { color: var(--el-text-regular); border-color: var(--el-border-color); background: #FFFFFF; }
-    .el-button--primary[disabled]:hover { color: #FFFFFF; border-color: var(--el-color-primary); background: var(--el-color-primary); }
     .el-button--icon {
       width: 26px;
       height: 26px;
@@ -425,8 +422,8 @@
 
     /* Page 1: Cover */
     .cat-cover {
-      background: #FFFFFF;
-      color: var(--cat-text);
+      background: var(--cat-dark);
+      color: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -445,7 +442,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cat-muted);
+      color: #CBD5E1;
       border-bottom: 2px solid var(--cat-primary);
       padding-bottom: 4px;
     }
@@ -454,14 +451,14 @@
       font-size: 29pt;
       font-weight: 800;
       line-height: 1.15;
-      color: #111827;
+      color: #FFFFFF;
       margin: 0 0 10px 0;
       white-space: pre-line;
     }
     .cat-cover-subtitle {
       font-size: 11.5pt;
       line-height: 1.5;
-      color: #475569;
+      color: #D5DCE4;
       max-width: 162mm;
       margin: 0;
     }
@@ -471,7 +468,7 @@
       height: 98mm;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid #E4E7ED;
+      border: 1px solid #334155;
       display: block;
     }
     .cat-cover-metrics {
@@ -481,28 +478,27 @@
       padding: 4mm 16mm 4mm 16mm;
     }
     .cat-cover-metric {
-      background: #F5F6F8;
-      border: 1px solid #E9EDF2;
+      background: rgba(255, 255, 255, 0.06);
       border-top: 3px solid var(--cat-primary);
       padding: 10px 12px;
       border-radius: 0 0 4px 4px;
     }
-    .cat-cover-metric-val { font-size: 13.5pt; font-weight: 800; color: #111827; line-height: 1.2; }
-    .cat-cover-metric-lbl { font-size: 9pt; color: #52606D; margin-top: 3px; }
+    .cat-cover-metric-val { font-size: 13.5pt; font-weight: 800; color: #FFFFFF; line-height: 1.2; }
+    .cat-cover-metric-lbl { font-size: 9pt; color: #CBD5E1; margin-top: 3px; }
     .cat-cover-footer {
       margin-top: auto;
-      background: #F5F7FA;
-      border-top: 1px solid #E4E7ED;
+      background: #12171C;
+      border-top: 1px solid #2D3748;
       padding: 10mm 16mm 11mm 16mm;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
       gap: 16px;
       align-items: center;
     }
-    .cat-cover-company { font-size: 10.5pt; font-weight: 700; color: #111827; margin-bottom: 3px; }
-    .cat-cover-addr { font-size: 9.5pt; color: #52606D; line-height: 1.45; white-space: pre-line; }
-    .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #374151; }
-    .cat-cover-contact a { color: var(--cat-primary); text-decoration: none; }
+    .cat-cover-company { font-size: 10.5pt; font-weight: 700; color: #FFFFFF; margin-bottom: 3px; }
+    .cat-cover-addr { font-size: 9.5pt; color: #CBD5E1; line-height: 1.45; white-space: pre-line; }
+    .cat-cover-contact { text-align: right; font-size: 10pt; line-height: 1.65; color: #F1F5F9; }
+    .cat-cover-contact a { color: #F8B4B6; text-decoration: none; }
 
     /* Inner Pages (2-4) */
     .cat-inner {
@@ -1269,13 +1265,6 @@
       return String(num || '').replace(/\D/g, '');
     }
 
-    function emailList(raw) {
-      return String(raw == null ? '' : raw)
-        .split(/[\n\r,;，；、]+/)
-        .map(item => item.trim())
-        .filter(Boolean);
-    }
-
     function readImageFile(file, callback) {
       if (!file) return;
       const reader = new FileReader();
@@ -1293,15 +1282,7 @@
       const s = state.specs;
       const wa = waDigits(c.whatsapp);
       const webLabel = c.website.replace(/^https?:\/\//, '');
-      const footerLeft = esc(c.company);
-      const kpiCols = Math.min(4, Math.max(1, (a.kpis || []).length));
-      const emailItems = emailList(c.email);
-      const contactRows = [];
-      if (emailItems.length) {
-        contactRows.push({ lbl: 'Email:', val: emailItems.map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>') });
-      }
-      contactRows.push({ lbl: 'WhatsApp:', val: `<a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a>` });
-      if (c.website) contactRows.push({ lbl: 'Web:', val: `<a href="${esc(c.website)}">${esc(c.website)}</a>` });
+      const footerLeft = `${esc(c.company)} · ${esc(c.email)} · WhatsApp: ${esc(c.whatsapp)}`;
 
       const p1Cls = viewPage === 'all' || viewPage === '1' ? '' : 'hidden-page';
       const p2Cls = viewPage === 'all' || viewPage === '2' ? '' : 'hidden-page';
@@ -1336,8 +1317,10 @@
               <div class="cat-cover-company" data-jump="cover:company" title="点击定位：公司英文名">${esc(c.company)}</div>
               <div class="cat-cover-addr" data-jump="cover:address" title="点击定位：工厂英文地址">${esc(c.address)}</div>
             </div>
-            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式（多个邮箱共用一个 Email 标签）">
-              ${contactRows.map(r => `<div>${r.lbl} ${r.val}</div>`).join('')}
+            <div class="cat-cover-contact" data-jump="cover:email" title="点击定位：联系方式">
+              Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a><br>
+              WhatsApp: <a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a><br>
+              Web: <a href="${esc(c.website)}">${esc(c.website)}</a>
             </div>
           </div>
         </div>
@@ -1350,8 +1333,8 @@
           <div class="cat-h2" data-jump="about:heading" title="点击定位：页面标题">${esc(a.heading)}</div>
           <p class="cat-p" data-jump="about:p1" title="点击定位：段落一">${esc(a.p1)}</p>
           <p class="cat-p" data-jump="about:p2" title="点击定位：段落二">${esc(a.p2)}</p>
-          <div class="cat-kpi-row" style="grid-template-columns: repeat(${kpiCols}, 1fr);">
-            ${a.kpis.slice(0, kpiCols).map((k, i) => `
+          <div class="cat-kpi-row">
+            ${a.kpis.map((k, i) => `
               <div class="cat-kpi-box" data-jump="about:kpi-${i}" title="点击定位：核心 KPI ${i + 1}">
                 <div class="cat-kpi-num">${esc(k.num)}</div>
                 <div class="cat-kpi-lbl">${esc(k.lbl)}</div>
@@ -1383,7 +1366,7 @@
             </div>
           </div>
           <p class="cat-small-note" data-jump="about:footnote" title="点击定位：产能口径脚注">${esc(a.footnote)}</p>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 2 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 2 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1404,7 +1387,7 @@
             `).join('')}
           </div>
           <p class="cat-grid-footnote" data-jump="products:footnote" title="点击定位：底部补充说明">${esc(p.footnote)}</p>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 3 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 3 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1442,17 +1425,17 @@
             <h3 data-jump="specs:ctaTitle" title="点击定位：CTA 标题">${esc(s.ctaTitle)}</h3>
             <p data-jump="specs:ctaBody" title="点击定位：CTA 正文">${esc(s.ctaBody)}</p>
             <div class="cat-cta-grid" data-jump="cover:email" title="点击定位：联系方式（同步全册）">
-              <div><div class="cat-cta-lbl">Email</div><div class="cat-cta-val">${emailList(c.email).map(m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`).join('<br>')}</div></div>
+              <div><div class="cat-cta-lbl">Email</div><div class="cat-cta-val"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div></div>
               <div><div class="cat-cta-lbl">WhatsApp</div><div class="cat-cta-val"><a href="https://wa.me/${wa}">${esc(c.whatsapp)}</a></div></div>
               <div><div class="cat-cta-lbl">Website</div><div class="cat-cta-val"><a href="${esc(c.website)}">${esc(webLabel)}</a></div></div>
             </div>
           </div>
           <div class="cat-addr-strip">
-            <strong>${esc(c.company)} (Brand: GTfixen)</strong><br>
-            ${esc(c.address).replace(/\n/g, ', ')}<br>
+            <strong data-jump="cover:company" title="点击定位：公司英文名（封面页同步）">${esc(c.company)} (Brand: GTfixen)</strong><br>
+            <span data-jump="cover:address" title="点击定位：工厂英文地址（封面页同步）">${esc(c.address).replace(/,\s*\n/g, ', ').replace(/\s*\n\s*/g, ', ').replace(/,\s*,+/g, ',')}</span><br>
             <em data-jump="specs:summaryLine" title="点击定位：底部工厂资质摘要条">${esc(s.summaryLine)}</em>
           </div>
-          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司英文名（同步全册）"><span>${footerLeft}</span><span>Page 4 of 4</span></div>` : ''}
+          ${includePageNumbers ? `<div class="cat-running-footer" data-jump="cover:company" title="点击定位：公司与联系方式（同步全册）"><span>${footerLeft}</span><span>Page 4 of 4</span></div>` : ''}
         </div>
       </div>`;
 
@@ -1562,19 +1545,19 @@
               <label class="el-form-item__label">工厂英文地址</label>
               <textarea class="el-textarea" data-jump-target="address" data-bind="cover.address">${esc(c.address)}</textarea>
             </div>
-            <div class="el-form-item">
-              <label class="el-form-item__label">企业邮箱（每行一个，可填多个）</label>
-              <textarea class="el-textarea" rows="3" data-jump-target="email" data-bind="cover.email" placeholder="sales@gtfixen.com&#10;info@gtfixen.com">${esc(c.email)}</textarea>
-            </div>
             <div class="form-row-2">
+              <div class="el-form-item">
+                <label class="el-form-item__label">企业邮箱</label>
+                <input class="el-input" data-jump-target="email" data-bind="cover.email" value="${esc(c.email)}">
+              </div>
               <div class="el-form-item">
                 <label class="el-form-item__label">WhatsApp</label>
                 <input class="el-input" data-jump-target="whatsapp" data-bind="cover.whatsapp" value="${esc(c.whatsapp)}">
               </div>
-              <div class="el-form-item">
-                <label class="el-form-item__label">官网 URL</label>
-                <input class="el-input" data-jump-target="website" data-bind="cover.website" value="${esc(c.website)}">
-              </div>
+            </div>
+            <div class="el-form-item">
+              <label class="el-form-item__label">官网 URL</label>
+              <input class="el-input" data-jump-target="website" data-bind="cover.website" value="${esc(c.website)}">
             </div>
           </div>
         </div>
@@ -1632,16 +1615,12 @@
         </div>
 
         <div class="el-card">
-          <div class="el-card__header">
-            <span>核心 KPI（${a.kpis.length}/4，最多 4 个）</span>
-            <button class="el-button el-button--primary el-button--small" id="btnAddKpi"${a.kpis.length >= 4 ? ' disabled' : ''}>+ 新增 KPI</button>
-          </div>
+          <div class="el-card__header"><span>4 个核心 KPI</span></div>
           <div class="el-card__body">
             ${a.kpis.map((k, i) => `
-              <div class="form-row-inline" data-jump-target="kpi-${i}" style="margin-bottom:8px;">
-                <input class="el-input" style="flex:1;" placeholder="数值（如 ~350 t）" data-kpi="${i}:num" value="${esc(k.num)}">
-                <input class="el-input" style="flex:2;" placeholder="说明（如 Monthly Output*）" data-kpi="${i}:lbl" value="${esc(k.lbl)}">
-                <button class="el-button el-button--small el-button--danger-plain" data-del-kpi="${i}"${a.kpis.length <= 1 ? ' disabled' : ''}>删</button>
+              <div class="form-row-2" data-jump-target="kpi-${i}" style="margin-bottom:8px;">
+                <input class="el-input" data-kpi="${i}:num" value="${esc(k.num)}">
+                <input class="el-input" data-kpi="${i}:lbl" value="${esc(k.lbl)}">
               </div>
             `).join('')}
           </div>
@@ -1704,20 +1683,6 @@
           const [idx, key] = el.dataset.kpi.split(':');
           state.about.kpis[+idx][key] = el.value;
           persistState(); renderPreview();
-        });
-      });
-      document.getElementById('btnAddKpi').addEventListener('click', () => {
-        if (state.about.kpis.length >= 4) { showMsg('核心 KPI 最多 4 个', 'error'); return; }
-        state.about.kpis.push({ num: '0', lbl: 'New KPI' });
-        persistState(); renderPreview(); renderEditor();
-        showMsg('已新增 KPI 项');
-      });
-      panel.querySelectorAll('[data-del-kpi]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (state.about.kpis.length <= 1) { showMsg('至少保留 1 个 KPI', 'error'); return; }
-          state.about.kpis.splice(+btn.dataset.delKpi, 1);
-          persistState(); renderPreview(); renderEditor();
-          showMsg('已删除 KPI 项', 'info');
         });
       });
       panel.querySelectorAll('[data-del-finish]').forEach(btn => {
