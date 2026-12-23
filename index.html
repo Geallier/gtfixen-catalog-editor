@@ -634,24 +634,24 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 10px 0 12px 0;
+      margin: 9px 0 10px 0;
     }
     .cat-pack-card {
       border: 1px solid var(--cat-border);
       border-top: 3px solid var(--cat-dark);
       border-radius: 6px;
-      padding: 10px 11px;
+      padding: 9px 11px;
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .cat-pack-card.is-highlight {
       border-top-color: var(--cat-primary);
       background: #FDF7F7;
     }
     .cat-pack-img-slot {
-      height: 33mm;
+      height: 30mm;
       border: 1.5px dashed #CBD5E1;
       border-radius: 5px;
       background: var(--cat-surface);
@@ -691,15 +691,15 @@
       font-weight: 600;
     }
     .cat-pack-compliance-box {
-      height: 33mm;
+      height: 30mm;
       border: 1px solid #F1C9CB;
       border-radius: 5px;
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 7px;
-      padding: 8px 11px;
+      gap: 6px;
+      padding: 8px 10px;
     }
     .cat-comp-pill {
       display: flex;
@@ -757,21 +757,21 @@
       border-color: var(--cat-primary);
     }
     .cat-pack-desc {
-      font-size: 8.6pt;
+      font-size: 8.5pt;
       color: var(--cat-text);
-      line-height: 1.42;
+      line-height: 1.38;
       margin: 0;
     }
     .cat-rfq-box {
       background: var(--cat-surface);
       border: 1px solid var(--cat-border);
       border-radius: 6px;
-      padding: 10px 14px;
-      margin: 8px 0 10px 0;
+      padding: 9px 13px;
+      margin: 4px 0 10px 0;
     }
     .cat-rfq-box .cat-h3 {
-      margin: 0 0 6px 0;
-      font-size: 10.5pt;
+      margin: 0 0 5px 0;
+      font-size: 10.2pt;
       color: var(--cat-dark);
       font-weight: 800;
       border-bottom: 1px solid var(--cat-border);
@@ -782,10 +782,33 @@
       padding-left: 16px;
     }
     .cat-rfq-box .cat-ul li {
-      font-size: 8.9pt;
-      line-height: 1.42;
+      font-size: 8.8pt;
+      line-height: 1.38;
       margin-bottom: 3px;
       color: var(--cat-text);
+    }
+    .cat-page-4 .cat-cta-panel {
+      padding: 12px 16px;
+      margin-top: auto;
+    }
+    .cat-page-4 .cat-cta-panel h3 {
+      font-size: 14pt;
+      margin: 0 0 4px 0;
+    }
+    .cat-page-4 .cat-cta-panel p {
+      font-size: 9.5pt;
+      margin: 0 0 7px 0;
+      line-height: 1.38;
+    }
+    .cat-page-4 .cat-cta-grid {
+      margin-top: 7px;
+      padding-top: 7px;
+    }
+    .cat-page-4 .cat-addr-strip {
+      margin-top: 8px;
+      padding: 7px 12px;
+      font-size: 8.9pt;
+      line-height: 1.4;
     }
     .cat-rfq-box .cat-ul li:last-child {
       margin-bottom: 0;
@@ -1631,7 +1654,7 @@
 
       const page4 = `
       <div class="a4-page ${p4Cls}" data-page-num="4">
-        <div class="cat-inner">
+        <div class="cat-inner cat-page-4">
           <div class="cat-eyebrow" data-jump="specs:card-header" title="点击定位：第 4 页标题区">${esc(s.eyebrow)}</div>
           <div class="cat-h2" data-jump="specs:heading" title="点击定位：第 4 页主标题">${esc(s.heading)}</div>
           <p class="cat-p" data-jump="specs:subtitle" title="点击定位：第 4 页副标题">${esc(s.subtitle)}</p>
