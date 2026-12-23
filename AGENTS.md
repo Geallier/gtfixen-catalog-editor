@@ -1,0 +1,55 @@
+# AGENTS.md — 协作与提交约定
+
+本仓库由多个 agent 与人工共同维护。**任何改动（包括 AI 生成的改动）都按本文件提交**，这样 `git log` 能看出每条改动的来源。
+
+## 提交信息格式（强制）
+
+```
+<type>: <一句话说明>
+
+- 改动点 1
+- 改动点 2
+
+Agent: <你的 agent 名称>
+Scope: <改动的文件 + 区块>
+```
+
+- `type` 取 `feat` / `fix` / `style` / `refactor` / `docs` / `chore`，标题用中文、不加句号。
+- **`Agent:` 行必须存在**，写你实际的身份（如 `doubao-cli`、`claude-code`、`codex`）。同一 agent 的多次提交保持同名，不要换着写。
+- `Scope:` 写清动到的文件和区块，方便回滚时定位。
+- 一次需求一个提交，不要把无关改动混进来。
+
+示例：
+
+```
+fix: 多个邮箱改为右端对齐
+
+- 封面联系方式改为每行独立块并整体右对齐
+- 去掉上一版的弹性左对齐布局
+
+Agent: doubao-cli
+Scope: index.html 封面联系方式渲染与样式
+```
+
+## 硬性约束
+
+- 项目是单文件应用 `index.html`（无框架、无构建、零依赖），双击即可运行。
+- `const ASSETS = {...}`（内联 base64 素材，单行约 580 KB）**禁止格式化、重排或整行重写**，只能精确替换目标片段，否则文件会被写坏或体积翻倍。
+- 不改动别人的未提交改动；不 `amend`、不 `rebase`、不 force push 既有提交。
+- 提交前确认 `git diff` 只包含本次需求涉及的行。
+
+## 提交前自检
+
+1. 页面能正常打开，4 页预览渲染正常（可用无头浏览器截图核对）。
+2. 导出独立 HTML / 打印 PDF 的样式同步（两者复用同一份 `<style>`）。
+3. JSON 导入导出不报错。
+
+## 提交信息钩子
+
+仓库自带 `.githooks/commit-msg`，提交信息缺少 `Agent:` 尾注会被拒绝。**新克隆需执行一次**：
+
+```
+git config core.hooksPath .githooks
+```
+
+（GitHub Desktop 通过 libgit2 提交，不执行 git hooks，所以只对命令行提交生效。需要绕过时用 `git commit --no-verify`。）

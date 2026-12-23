@@ -1,0 +1,39 @@
+#!/bin/sh
+# 校验提交信息是否符合 AGENTS.md 的约定
+# 安装：git config core.hooksPath .githooks
+
+MSG_FILE="$1"
+MSG=$(cat "$MSG_FILE")
+
+# 合并、回滚、fixup 等自动消息不校验
+if printf '%s' "$MSG" | head -n 1 | grep -qE '^(Merge |Revert |fixup!|squash!)'; then
+  exit 0
+fi
+
+if ! printf '%s' "$MSG" | grep -qE '^Agent: [^ ]'; then
+  echo "" >&2
+  echo "commit-msg: 提交信息缺少 Agent: 尾注，已拒绝（见 AGENTS.md）。" >&2
+  echo "" >&2
+  echo "  正确格式：" >&2
+  echo "      fix: 修正导出页码重复" >&2
+  echo "" >&2
+  echo "      - 调整 buildPagesHTML 的页码判定" >&2
+  echo "" >&2
+  echo "      Agent: <你的 agent 名称>" >&2
+  echo "      Scope: index.html buildPagesHTML" >&2
+  echo "" >&2
+  echo "  需要绕过时用 git commit --no-verify" >&2
+  echo "" >&2
+  exit 1
+fi
+
+if ! printf '%s' "$MSG" | grep -qE '^Scope: [^ ]'; then
+  echo "commit-msg: 建议补充 Scope: <文件 + 区块>（AGENTS.md 约定）" >&2
+fi
+
+SUBJECT=$(printf '%s' "$MSG" | head -n 1)
+if ! printf '%s' "$SUBJECT" | grep -qE '^(feat|fix|style|refactor|docs|chore|perf|test)(\([^)]+\))?: .+'; then
+  echo "commit-msg: 标题建议用 Conventional Commits：<type>: <说明>（AGENTS.md 约定）" >&2
+fi
+
+exit 0
