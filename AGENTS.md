@@ -53,3 +53,7 @@ git config core.hooksPath .githooks
 ```
 
 （GitHub Desktop 通过 libgit2 提交，不执行 git hooks，所以只对命令行提交生效。需要绕过时用 `git commit --no-verify`。）
+
+## 不直接提交的 agent（由人工粘贴提交信息）
+
+有些 agent 只输出改动总结，由人工在 GitHub Desktop 里提交。这种情况下，agent 的输出**必须本身就是可直接粘贴的完整 commit message**：按上面的格式，`Agent:` 写自己的名字，不要只给 summary/description，也不要加「以下是提交信息」之类的包装文字。人工粘贴后直接提交即可，不需要再补尾注。
